@@ -41,6 +41,16 @@ header p{animation-delay:.1s}.botao{animation-delay:.2s}
 .tabela h2,.dica{animation-delay:.3s}
 li:nth-child(1){animation-delay:.4s}li:nth-child(2){animation-delay:.5s}li:nth-child(3){animation-delay:.6s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header p::before{content:"";display:block;width:56px;height:3px;background:var(--verde);margin:0 auto 1rem}
+.poste{width:84px;height:8px;border-radius:8px;margin:.25rem 0 .9rem;background:repeating-linear-gradient(-45deg,#fff 0 8px,#000 8px 12px,var(--verde) 12px 20px,#000 20px 24px)}
+.tabela{border:1px solid #333;border-top:3px solid var(--verde);border-radius:12px;padding:1.5rem 1.25rem}
+.tabela li:last-child a{border-bottom:0}
+.tabela li a>span:first-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.7rem;background:var(--verde);transform:rotate(45deg)}
+.passos{margin-top:3rem}
+ol{list-style:none;counter-reset:p}
+ol li{counter-increment:p;display:flex;align-items:center;gap:1rem;padding:.6rem 0}
+ol li::before{content:counter(p);flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;border:2px solid var(--verde);border-radius:50%;color:var(--verde);font-weight:700}
+.passos li{animation:none!important}
 </style>
 </head>
 <body>
@@ -53,12 +63,22 @@ li:nth-child(1){animation-delay:.4s}li:nth-child(2){animation-delay:.5s}li:nth-c
 <main>
 <section class="tabela">
 <h2>Cortes e preços</h2>
+<div class="poste" aria-hidden="true"></div>
 <p class="dica">Toque no serviço para agendar.</p>
 <ul>
 <li><a href="https://wa.me/558799278410?text=Ol%C3%A1!%20Quero%20marcar%3A%20Degrad%C3%AA."><span>Degradê</span><span class="preco">R$ 40</span></a></li>
 <li><a href="https://wa.me/558799278410?text=Ol%C3%A1!%20Quero%20marcar%3A%20Corte%20social."><span>Social</span><span class="preco">R$ 30</span></a></li>
 <li><a href="https://wa.me/558799278410?text=Ol%C3%A1!%20Quero%20marcar%3A%20Sobrancelha."><span>Sobrancelha</span><span class="preco">R$ 20</span></a></li>
 </ul>
+</section>
+<section class="passos">
+<h2>Como agendar</h2>
+<div class="poste" aria-hidden="true"></div>
+<ol>
+<li>Escolha na minha tabela o serviço que você quer.</li>
+<li>Me envie a mensagem pronta pelo WhatsApp.</li>
+<li>Vou combinar com você o melhor dia e horário.</li>
+</ol>
 </section>
 </main>
 <footer>
